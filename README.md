@@ -73,6 +73,14 @@ A proposta é simples: seus contatos ficam no aparelho, sob seu controle.
 - **QR Code:** ZXing (geração local)
 - **Build:** Gradle / AGP
 
+## Capturas de tela
+
+| Lista vazia | Novo contato | Detalhe do contato | Lista com contatos |
+|---|---|---|---|
+| ![Lista vazia](docs/screenshots/01-lista-vazia.png) | ![Novo contato](docs/screenshots/02-novo-contato.png) | ![Detalhe do contato](docs/screenshots/03-detalhe-contato.png) | ![Lista com contatos](docs/screenshots/04-lista-contatos.png) |
+
+> Capturas feitas no emulador Android (SDK/AVD) para demonstração da interface. O app é o mesmo APK/debug local.
+
 ## Estrutura do projeto
 
 ```text
