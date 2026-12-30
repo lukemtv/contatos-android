@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft white base circle (like the reference icon) -->
+    <path
+        android:fillColor="#F2F4F8"
+        android:pathData="M54,54m-30,0a30,30 0,1 1,60 0a30,30 0,1 1,-60 0" />
+
+    <!-- Blue inner circle -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M54,54m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
+
+    <!-- Lighter blue highlight (top-left) -->
+    <path
+        android:fillColor="#42A5F5"
+        android:pathData="M54,32a22,22 0,0 0,-19.05,11c2.2,7.4 9.9,12.8 19.05,12.8c9.15,0 16.85,-5.4 19.05,-12.8A22,22 0,0 0,54,32z" />
+
+    <!-- Person head -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,46.5m-5.8,0a5.8,5.8 0,1 1,11.6 0a5.8,5.8 0,1 1,-11.6 0" />
+
+    <!-- Person shoulders/body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,55.2c-6.8,0 -12.4,3.5 -12.4,8.2l0,2.0c0,0.8 0.7,1.5 1.5,1.5l21.8,0c0.8,0 1.5,-0.7 1.5,-1.5l0,-2.0c0,-4.7 -5.6,-8.2 -12.4,-8.2z" />
+</vector>
