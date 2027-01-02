@@ -11,13 +11,14 @@ import java.io.IOException
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "orion_settings")
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK }
+enum class ThemeMode { SYSTEM, LIGHT, DARK, AMOLED }
 enum class SortOrderPref { FIRST_NAME, LAST_NAME, RECENTLY_UPDATED, RECENTLY_ADDED }
 enum class NameFormat { FIRST_FIRST, LAST_FIRST }
 
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = true,
+    val amoledDark: Boolean = false,
     val sortOrder: SortOrderPref = SortOrderPref.FIRST_NAME,
     val nameFormat: NameFormat = NameFormat.FIRST_FIRST,
     val showPhoneBelowName: Boolean = true,
@@ -38,6 +39,7 @@ class SettingsRepository(private val context: Context) {
     private object Keys {
         val THEME = stringPreferencesKey("theme_mode")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val AMOLED_DARK = booleanPreferencesKey("amoled_dark")
         val SORT_ORDER = stringPreferencesKey("sort_order")
         val NAME_FORMAT = stringPreferencesKey("name_format")
         val SHOW_PHONE = booleanPreferencesKey("show_phone_below_name")
@@ -58,6 +60,7 @@ class SettingsRepository(private val context: Context) {
             AppSettings(
                 themeMode = p[Keys.THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
                 dynamicColor = p[Keys.DYNAMIC_COLOR] ?: true,
+                amoledDark = p[Keys.AMOLED_DARK] ?: false,
                 sortOrder = p[Keys.SORT_ORDER]?.let { runCatching { SortOrderPref.valueOf(it) }.getOrNull() } ?: SortOrderPref.FIRST_NAME,
                 nameFormat = p[Keys.NAME_FORMAT]?.let { runCatching { NameFormat.valueOf(it) }.getOrNull() } ?: NameFormat.FIRST_FIRST,
                 showPhoneBelowName = p[Keys.SHOW_PHONE] ?: true,
@@ -75,6 +78,7 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setThemeMode(value: ThemeMode) = update { it[Keys.THEME] = value.name }
     suspend fun setDynamicColor(value: Boolean) = update { it[Keys.DYNAMIC_COLOR] = value }
+    suspend fun setAmoledDark(value: Boolean) = update { it[Keys.AMOLED_DARK] = value }
     suspend fun setSortOrder(value: SortOrderPref) = update { it[Keys.SORT_ORDER] = value.name }
     suspend fun setNameFormat(value: NameFormat) = update { it[Keys.NAME_FORMAT] = value.name }
     suspend fun setShowPhoneBelowName(value: Boolean) = update { it[Keys.SHOW_PHONE] = value }

@@ -69,6 +69,7 @@ class MainActivity : FragmentActivity() {
             OrionTheme(
                 themeMode = settings.themeMode,
                 dynamicColor = settings.dynamicColor,
+                amoledDark = settings.amoledDark,
             ) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when {

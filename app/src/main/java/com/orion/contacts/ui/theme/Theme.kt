@@ -42,18 +42,45 @@ private val LightColors = lightColorScheme(
     error = OrionErrorLight,
 )
 
+private val AmoledColors = darkColorScheme(
+    primary = OrionPrimary,
+    onPrimary = OrionOnPrimary,
+    primaryContainer = Color(0xFF1A2048),
+    onPrimaryContainer = OrionOnPrimaryContainer,
+    secondary = OrionSecondary,
+    tertiary = OrionTertiary,
+    background = Color(0xFF000000),
+    onBackground = Color(0xFFECECF2),
+    surface = Color(0xFF000000),
+    onSurface = Color(0xFFECECF2),
+    surfaceVariant = Color(0xFF121212),
+    onSurfaceVariant = Color(0xFFD8D9E3),
+    surfaceContainerLowest = Color(0xFF000000),
+    surfaceContainerLow = Color(0xFF0A0A0A),
+    surfaceContainer = Color(0xFF111111),
+    surfaceContainerHigh = Color(0xFF171717),
+    surfaceContainerHighest = Color(0xFF1D1D1D),
+    outline = Color(0xFF7A7A86),
+    outlineVariant = Color(0xFF2A2A2E),
+    error = OrionErrorDark,
+)
+
 @Composable
 fun OrionTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     dynamicColor: Boolean = true,
+    amoledDark: Boolean = false,
     content: @Composable () -> Unit,
 ) {
+    val systemDark = isSystemInDarkTheme()
     val dark = when (themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.DARK -> true
+        ThemeMode.SYSTEM -> systemDark
+        ThemeMode.DARK, ThemeMode.AMOLED -> true
         ThemeMode.LIGHT -> false
     }
+    val useAmoled = dark && (amoledDark || themeMode == ThemeMode.AMOLED)
     val colorScheme = when {
+        useAmoled -> AmoledColors
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val ctx = LocalContext.current
             if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)

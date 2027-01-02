@@ -74,6 +74,10 @@ class SettingsViewModel(
 
     fun setTheme(mode: ThemeMode) = viewModelScope.launch { settingsRepository.setThemeMode(mode) }
     fun setDynamicColor(value: Boolean) = viewModelScope.launch { settingsRepository.setDynamicColor(value) }
+    fun setAmoledDark(value: Boolean) = viewModelScope.launch {
+        settingsRepository.setAmoledDark(value)
+        if (value) settingsRepository.setDynamicColor(false)
+    }
     fun setSortOrder(value: SortOrderPref) = viewModelScope.launch { settingsRepository.setSortOrder(value) }
     fun setNameFormat(value: NameFormat) = viewModelScope.launch { settingsRepository.setNameFormat(value) }
     fun setShowPhone(value: Boolean) = viewModelScope.launch { settingsRepository.setShowPhoneBelowName(value) }

@@ -73,12 +73,35 @@ fun SettingsScreen(onBack: () -> Unit) {
             Section("Aparência")
             SegmentedSetting(
                 title = "Tema",
-                options = listOf(ThemeMode.SYSTEM to "Sistema", ThemeMode.LIGHT to "Claro", ThemeMode.DARK to "Escuro"),
+                options = listOf(
+                    ThemeMode.SYSTEM to "Sistema",
+                    ThemeMode.LIGHT to "Claro",
+                    ThemeMode.DARK to "Escuro",
+                    ThemeMode.AMOLED to "AMOLED",
+                ),
                 selected = state.settings.themeMode,
                 onSelect = vm::setTheme,
             )
-            SwitchRow("Cores dinâmicas (Material You)", "Usa as cores do sistema quando disponível", state.settings.dynamicColor, vm::setDynamicColor)
-            SwitchRow("Mostrar fotos dos contatos", "Exibe fotos na lista e no perfil", state.settings.showContactPhotos, vm::setShowPhotos)
+            val amoledActive = state.settings.themeMode == ThemeMode.AMOLED || (state.settings.amoledDark && state.settings.themeMode != ThemeMode.LIGHT)
+            SwitchRow(
+                "AMOLED preto total",
+                "Usa fundo preto puro no tema escuro (economiza em OLED/AMOLED). No modo Sistema, aplica quando o sistema estiver escuro.",
+                amoledActive,
+                enabled = state.settings.themeMode != ThemeMode.LIGHT,
+                onCheckedChange = { enabled ->
+                    vm.setAmoledDark(enabled)
+                    if (enabled && state.settings.themeMode == ThemeMode.DARK) vm.setTheme(ThemeMode.AMOLED)
+                    if (!enabled && state.settings.themeMode == ThemeMode.AMOLED) vm.setTheme(ThemeMode.DARK)
+                },
+            )
+            SwitchRow(
+                "Cores dinâmicas (Material You)",
+                if (amoledActive) "Desativado automaticamente no modo AMOLED para manter preto puro" else "Usa as cores do sistema quando disponível",
+                state.settings.dynamicColor,
+                enabled = !amoledActive,
+                onCheckedChange = vm::setDynamicColor,
+            )
+            SwitchRow("Mostrar fotos dos contatos", "Exibe fotos na lista e no perfil", state.settings.showContactPhotos, onCheckedChange = vm::setShowPhotos)
 
             Section("Lista e organização")
             SegmentedSetting(
@@ -98,12 +121,12 @@ fun SettingsScreen(onBack: () -> Unit) {
                 selected = state.settings.nameFormat,
                 onSelect = vm::setNameFormat,
             )
-            SwitchRow("Mostrar telefone abaixo do nome", "Facilita a identificação na lista", state.settings.showPhoneBelowName, vm::setShowPhone)
-            SwitchRow("Confirmar antes de excluir", "Pede confirmação para mover à lixeira", state.settings.confirmBeforeDelete, vm::setConfirmDelete)
+            SwitchRow("Mostrar telefone abaixo do nome", "Facilita a identificação na lista", state.settings.showPhoneBelowName, onCheckedChange = vm::setShowPhone)
+            SwitchRow("Confirmar antes de excluir", "Pede confirmação para mover à lixeira", state.settings.confirmBeforeDelete, onCheckedChange = vm::setConfirmDelete)
 
             Section("Privacidade e segurança")
-            SwitchRow("Bloqueio do app (biometria/PIN)", "Solicita desbloqueio ao abrir o Orion", state.settings.appLockEnabled, vm::setAppLock)
-            SwitchRow("Bloquear capturas de tela", "Ativa FLAG_SECURE na janela do app", state.settings.blockScreenshots, vm::setBlockScreenshots)
+            SwitchRow("Bloqueio do app (biometria/PIN)", "Solicita desbloqueio ao abrir o Orion", state.settings.appLockEnabled, onCheckedChange = vm::setAppLock)
+            SwitchRow("Bloquear capturas de tela", "Ativa FLAG_SECURE na janela do app", state.settings.blockScreenshots, onCheckedChange = vm::setBlockScreenshots)
             Text(
                 "Sem internet, sem Google, sem rastreamento. Os dados ficam no armazenamento interno do app. Backups criptografados usam AES-256-GCM com chave derivada por PBKDF2-HMAC-SHA256.",
                 style = MaterialTheme.typography.bodySmall,
@@ -189,11 +212,17 @@ private fun Section(title: String) {
 }
 
 @Composable
-private fun SwitchRow(title: String, subtitle: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun SwitchRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
+) {
     ListItem(
         headlineContent = { Text(title) },
         supportingContent = { Text(subtitle) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = onCheckedChange) },
+        trailingContent = { Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled) },
     )
 }
 
